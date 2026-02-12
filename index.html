@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>my valentine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #fff0f3; --accent: #ff4d6d; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--bg); font-family: 'Quicksand', sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+        .page-container { height: 100vh; width: 100%; position: relative; }
+        .page-layer { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; text-align: center; background: var(--bg); }
+        .active-page { display: flex !important; animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .btn { padding: 12px 28px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; background: var(--accent); color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: 20px; font-size: 1rem; transition: 0.2s; }
+        #noBtn { background: #bbb; position: relative; }
+        .gif-img { width: 160px; height: auto; border-radius: 15px; margin-bottom: 15px; min-height: 100px; }
+        .scratch-box { position: relative; width: 260px; height: 320px; border: 5px solid white; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .main-img { width: 100%; height: 100%; object-fit: cover; }
+        #scratchCanvas { position: absolute; top: 0; left: 0; touch-action: none; z-index: 2; }
+        .note-paper { background: #fff; padding: 25px; width: 90%; max-width: 350px; border-left: 5px solid var(--accent); text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .handwritten { font-family: 'Dancing Script', cursive; font-size: 1.2rem; line-height: 1.4; color: #333; }
+        .title { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--accent); margin: 10px 0; }
+        .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 300px; }
+        .gift-box { background: white; border: 2px solid var(--accent); height: 80px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: bold; padding: 5px; cursor: pointer; }
+        .kiss { position: fixed; font-size: 2rem; pointer-events: none; z-index: 1000; animation: fly 2s linear forwards; }
+        @keyframes fly { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-100vh); opacity: 0; } }
+        #final-apology { position: fixed; inset: 0; background: var(--bg); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="page-layer active-page" id="p0">
+            <div style="width: 200px; height: 280px; background: var(--accent); border-radius: 5px 15px 15px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; border-left: 8px solid #d90429; box-shadow: 10px 10px 20px rgba(0,0,0,0.2);">
+                <h1 style="font-family: 'Dancing Script', cursive; font-size: 2.2rem;">Diary</h1>
+                <div style="font-size: 3rem;">❤️</div>
+            </div>
+            <button class="btn" onclick="nextPage(1)" style="background: white; color: var(--accent);">Open Journal 📖</button>
+        </div>
+
+        <div class="page-layer" id="p1">
+            <img src="https://media.tenor.com/dy39_m78m78AAAAM/cute-cat.gif" class="gif-img">
+            <h1 class="title">Will you be my valentine for the rest of our life?</h1>
+            <div style="display: flex; gap: 20px;">
+                <button class="btn" onclick="celebrateAndNext()">YES! ❤️</button>
+                <button class="btn" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+            </div>
+        </div>
+
+        <div class="page-layer" id="p2">
+            <img src="https://media.tenor.com/9n9_L9uV_mIAAAAM/milk-and-mocha-hug.gif" class="gif-img">
+            <h1 class="title">thank you for choosing me as your valentine babee 😚🙃</h1>
+            <button class="btn" onclick="nextPage(3)">Next Page ⮕</button>
+        </div>
+
+        <div class="page-layer" id="p3">
+            <h2 class="title">Tap to open my heart...</h2>
+            <div class="gift-grid">
+                <div class="gift-box" onclick="this.innerHTML='Thank you for being by my side 😚'">🎁</div>
+                <div class="gift-box" onclick="this.innerHTML='Thank you for understanding me'">🎁</div>
+                <div class="gift-box" onclick="this.innerHTML='I love you with my whole life 🙃'">🎁</div>
+                <div class="gift-box" onclick="this.innerHTML='I am sorry for every mistake 🙂'">🎁</div>
+            </div>
+            <button class="btn" onclick="nextPage(4)">Continue ⮕</button>
+        </div>
+
+        <div class="page-layer" id="p4">
+            <h3 class="title">Our Moment ❤️</h3>
+            <div class="scratch-box">
+                <img src="https://i.postimg.cc/MHtT9hs6/IMG-20260211-141058.jpg" class="main-img">
+                <canvas id="scratchCanvas"></canvas>
+            </div>
+            <button class="btn" onclick="nextPage(5)">Next Page ⮕</button>
+        </div>
+
+        <div class="page-layer" id="p5">
+            <div class="note-paper">
+                <div class="handwritten">Ponneh 😚,<br><br>Nammal koreeh situationsil koodeh poyittund even njn ninneh oru 100 times hurt chythittum ennod shemich nteh koodeh und nteh vaava 🙃 thanks you🤍!<br><br>Enikk koreeh ishtaan ninneh 😙 love youuu. Oru situationilum njn ninneh aarkum vitt kodukkullah ni enteyaahn 💋🤍</div>
+            </div>
+            <button class="btn" onclick="nextPage(6)">Final Page ⮕</button>
+        </div>
+
+        <div class="page-layer" id="p6">
+            <img src="https://media.tenor.com/S-KizG8V-n8AAAAM/love-flowers.gif" class="gif-img">
+            <h2 class="title">This is for you ❤️</h2>
+            <p style="font-weight: bold; color: var(--accent);">this may be the end of the book but our relationship never ends i promise 😚</p>
+            <button class="btn" onclick="showApology()" style="background: #333;">Close Journal 🔒</button>
+        </div>
+    </div>
+
+    <div id="final-apology">
+        <h1 class="title" style="padding: 20px;">I am sorry for all the mistakes I've made 🙂</h1>
+        <div style="font-size: 3rem;">❤️</div>
+    </div>
+
+    <script>
+        function nextPage(num) {
+            document.querySelectorAll('.page-layer').forEach(p => p.classList.remove('active-page'));
+            document.getElementById('p' + num).classList.add('active-page');
+            if(num === 4) initScratch();
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrateAndNext() {
+            for(let i=0; i<20; i++) {
+                setTimeout(() => {
+                    const k = document.createElement('div');
+                    k.className = 'kiss'; k.innerHTML = '💋';
+                    k.style.left = Math.random() * 100 + 'vw';
+                    k.style.bottom = '-50px';
+                    document.body.appendChild(k);
+                    setTimeout(() => k.remove(), 2000);
+                }, i * 80);
+            }
+            nextPage(2);
+        }
+
+        function showApology() { document.getElementById('final-apology').style.display = 'flex'; }
+
+        function initScratch() {
+            const canvas = document.getElementById('scratchCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 260; canvas.height = 320;
+            ctx.fillStyle = '#ffb3c1'; ctx.fillRect(0,0,260,320);
+            ctx.globalCompositeOperation = 'destination-out';
+            const scratch = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX || (e.touches ? e.touches[0].clientX : 0)) - rect.left;
+                const y = (e.clientY || (e.touches ? e.touches[0].clientY : 0)) - rect.top;
+                ctx.beginPath(); ctx.arc(x, y, 40, 0, Math.PI * 2); ctx.fill();
+            };
+            canvas.addEventListener('mousemove', (e) => { if(e.buttons===1) scratch(e); });
+            canvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratch(e); });
+        }
+    </script>
+</body>
+</html>
